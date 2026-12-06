@@ -15,8 +15,11 @@ export default function Lightbox({
   index,
   onIndex,
   onClose,
+  label,
 }: {
   items: FieldPhoto[];
+  /** Accessible name of the viewer (defaults to the About gallery's). */
+  label?: string;
   index: number | null;
   onIndex: (i: number) => void;
   onClose: () => void;
@@ -68,7 +71,7 @@ export default function Lightbox({
     <dialog
       ref={ref}
       data-lenis-prevent
-      aria-label={t.about.gallery}
+      aria-label={label ?? t.about.gallery}
       className="lightbox m-0 h-dvh max-h-none w-full max-w-none bg-transparent p-0 text-[#f4efe6] backdrop:bg-[rgb(6_7_10/0.92)] backdrop:backdrop-blur-md"
       onClick={(e) => {
         if (e.target === e.currentTarget) e.currentTarget.close();

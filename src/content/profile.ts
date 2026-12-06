@@ -52,11 +52,11 @@ export const profile: Profile = {
     instagram: 'https://www.instagram.com/aziz.mimoudi',
   },
   metrics: {
-    citations: 100,
+    citations: 108,
     hIndex: 4,
     i10Index: 2,
     source: 'Google Scholar',
-    asOf: '2026-11',
+    asOf: '2026-12',
   },
   mapUrl: 'https://www.google.com/maps/search/?api=1&query=UM6P+Rabat+Campus%2C+Rocade+Rabat-Sal%C3%A9%2C+Rabat',
   cvPdf: '/CV_Aziz_Mimoudi_2026.pdf',

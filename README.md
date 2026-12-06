@@ -312,7 +312,9 @@ Each page has its own 1200×630 share image, in English and French: default (Hom
 Contact), Talks, Publications, Research, About and the UNU Macau session page. The text lives in
 `src/lib/og.json`; `npm run og` renders them from `scripts/og-template.html` (dark background,
 cut-out portrait, "m" mark) with headless Chrome and writes `public/og-*.jpg` (≈90 KB each). A page
-picks its image with `<Seo image="talks" …/>`.
+picks its image with `<Seo image="talks" …/>`. An entry can set `"photo"` (a path relative to the
+template, e.g. `../assets-src/events/unu-macau-2026-closeup.jpg`) to show an event photo on the
+right instead of the cut-out. `npm run og -- unu-macau-2026` re-renders only the listed keys.
 
 **When an image changes, give it a new file name in `og.json`** (e.g. `og-talks-v3.jpg`) and delete
 the old one: WhatsApp, LinkedIn and Facebook cache images by URL. Pages are pre-rendered in
@@ -345,6 +347,10 @@ device) with an orange dot.
 
 Photos in `lib/photos.ts` are also used elsewhere (Journey, Highlights, Talks, Teaching): to change
 only the gallery, add a new photo rather than overwriting an existing file.
+
+Full-size originals (5–8 MB straight from the photographer) go in `assets-src/originals/`
+(gitignored); put a 2400 px copy in `assets-src/events/` for `npm run images`. Check for
+duplicates first (`md5sum`): the same photo often arrives under two names.
 
 ### Cut-out portraits
 

@@ -39,3 +39,6 @@ public/about/aziz-about-cutout.png
 
 # TypeScript build caches
 *.tsbuildinfo
+
+# Full-size event photo originals (5–8 MB each); assets-src/events holds 2400 px copies
+assets-src/originals/

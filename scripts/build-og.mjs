@@ -3,6 +3,7 @@
 // listed in src/lib/og.json, and writes public/<file> as JPEG (kept under 300 KB).
 // Needs Google Chrome (or set CHROME_PATH). Not part of `npm run build`: run it after changing
 // the text or the portrait, and give changed images a new file name in og.json.
+// `npm run og -- unu-macau-2026` renders only the listed keys (the others stay untouched).
 import { spawn } from 'node:child_process';
 import { existsSync } from 'node:fs';
 import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
@@ -49,7 +50,9 @@ ws.onmessage = (e) => {
 const send = (method, params = {}) => new Promise((r) => { const i = ++id; pending.set(i, r); ws.send(JSON.stringify({ id: i, method, params })); });
 
 await send('Emulation.setDeviceMetricsOverride', { width: 1200, height: 630, deviceScaleFactor: 1, mobile: false });
+const only = process.argv.slice(2);
 for (const [key, langs] of Object.entries(og.images)) {
+  if (only.length && !only.includes(key)) continue;
   for (const [lang, img] of Object.entries(langs)) {
     const data = { ...img, name: og.name[lang], title: og.title[lang], m: mark };
     await send('Page.navigate', { url: `${template}?${key}-${lang}#${encodeURIComponent(JSON.stringify(data))}` });

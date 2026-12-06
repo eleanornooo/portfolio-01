@@ -24,8 +24,8 @@
       "fr": { "file": "og-about-v2-fr.jpg", "eyebrow": "À propos", "line": "Plus de 27 ans en éducation · À l’ISE depuis 2020" }
     },
     "unu-macau-2026": {
-      "en": { "file": "og-unu-macau-2026.jpg", "event": true, "eyebrow": "UNU Macau AI Conference 2026", "line": "Panelist · 25 Nov 2026, Macau" },
-      "fr": { "file": "og-unu-macau-2026-fr.jpg", "event": true, "eyebrow": "UNU Macau AI Conference 2026", "line": "Panéliste · 25 nov. 2026, Macao" }
+      "en": { "file": "og-unu-macau-2026-v2.jpg", "event": true, "photo": "../assets-src/events/unu-macau-2026-closeup.jpg", "eyebrow": "UNU Macau AI Conference 2026", "line": "Panelist · 25 Nov 2026, Macau" },
+      "fr": { "file": "og-unu-macau-2026-v2-fr.jpg", "event": true, "photo": "../assets-src/events/unu-macau-2026-closeup.jpg", "eyebrow": "UNU Macau AI Conference 2026", "line": "Panéliste · 25 nov. 2026, Macao" }
     }
   }
 }

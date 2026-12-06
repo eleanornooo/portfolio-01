@@ -104,6 +104,57 @@ export const photos = {
     },
     caption: { en: 'Montréal, Québec', fr: 'Montréal, Québec' },
   },
+  // UNU Macau AI Conference 2026, 25 November 2026 (official conference photos).
+  unuMacauCloseup: {
+    id: 'unu-macau-2026-closeup',
+    w: 640,
+    h: 427,
+    alt: {
+      en: 'Aziz Mimoudi speaking into a microphone on the panel at the UNU Macau AI Conference 2026, MGM Macau',
+      fr: 'Aziz Mimoudi parle au micro lors du panel de la UNU Macau AI Conference 2026, au MGM Macau',
+    },
+    caption: { en: 'Panel, UNU Macau AI Conference 2026', fr: 'Panel, UNU Macau AI Conference 2026' },
+  },
+  unuMacauPanel: {
+    id: 'unu-macau-2026-panel',
+    w: 640,
+    h: 427,
+    alt: {
+      en: 'The panel on stage at the UNU Macau AI Conference 2026, MGM Macau: a speaker at the lectern and three panellists at the table under the UNU backdrop, Aziz Mimoudi on the right',
+      fr: 'Le panel sur scène à la UNU Macau AI Conference 2026, au MGM Macau : un intervenant au pupitre et trois panélistes à la table devant le décor de l’UNU, Aziz Mimoudi à droite',
+    },
+    caption: { en: 'The panel, UNU Macau AI Conference 2026', fr: 'Le panel, UNU Macau AI Conference 2026' },
+  },
+  unuMacauRoom: {
+    id: 'unu-macau-2026-room',
+    w: 640,
+    h: 427,
+    alt: {
+      en: 'Wide view of the Grand Ballroom at MGM Macau during the UNU Macau AI Conference 2026: the audience facing the panel on stage',
+      fr: 'Vue d’ensemble du Grand Ballroom du MGM Macau pendant la UNU Macau AI Conference 2026 : le public face au panel sur scène',
+    },
+    caption: { en: 'Grand Ballroom, MGM Macau', fr: 'Grand Ballroom, MGM Macau' },
+  },
+  unuMacauPanelTable: {
+    id: 'unu-macau-2026-panel-table',
+    w: 640,
+    h: 427,
+    alt: {
+      en: 'Aziz Mimoudi speaking at the panel table at the UNU Macau AI Conference 2026, two fellow panellists listening',
+      fr: 'Aziz Mimoudi prend la parole à la table du panel de la UNU Macau AI Conference 2026, deux autres panélistes l’écoutent',
+    },
+    caption: { en: 'At the panel table', fr: 'À la table du panel' },
+  },
+  unuMacauRoomSide: {
+    id: 'unu-macau-2026-room-side',
+    w: 640,
+    h: 427,
+    alt: {
+      en: 'The audience in the Grand Ballroom at MGM Macau, seen from the side, during the panel at the UNU Macau AI Conference 2026',
+      fr: 'Le public du Grand Ballroom du MGM Macau, vu de côté, pendant le panel de la UNU Macau AI Conference 2026',
+    },
+    caption: { en: 'The audience, MGM Macau', fr: 'Le public, MGM Macau' },
+  },
 } satisfies Record<string, Photo>;
 
 export const photoSrc = (p: Photo, w: 640 | 1200 = 640) => `/img/events/${p.id}-${w}.webp`;

@@ -1,27 +1,36 @@
-import { useRef, useState, type CSSProperties } from 'react';
+import { useCallback, useRef, useState, type CSSProperties } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowLeft, ArrowRight, ArrowUpRight, Check, Clock, Facebook, Link2, Linkedin, Mail, MapPin, Share2, Twitter } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ArrowUpRight, Check, Clock, Expand, Facebook, Link2, Linkedin, Mail, MapPin, Share2, Twitter } from 'lucide-react';
 import { talks } from '../content/talks';
 import { profile } from '../content/profile';
 import { useLang } from '../i18n/useLang';
-import { useMounted, useNow } from '../hooks/useNow';
 import { formatDate } from '../lib/dates';
 import { useReveals } from '../lib/reveal';
 import { useSpotlight } from '../lib/spotlight';
 import Seo, { SITE_URL } from '../components/Seo';
+import Lightbox from '../components/about/Lightbox';
+import { photoSrc, photoSrcSet, photos } from '../lib/photos';
+import type { FieldPhoto } from '../lib/gallery';
 
 /**
  * One session page, laid out like the UNU programme page: breadcrumb, title, when/where,
- * share, chair, panel grid, about, official link. The talk itself (title, event, venue,
- * official URL) comes from content/talks.ts; the session times and the panel are here.
+ * share, photo, chair, panel grid, photos, about, official link. The session took place on
+ * 25 November 2026, so the page reads as a record (past tense, no status or countdown).
+ * The talk itself (title, event, venue, official URL) comes from content/talks.ts; the
+ * session time, the panel and the photos are here.
  */
 const PATH = '/talks/unu-macau-2026';
 const talk = talks.find((x) => x.id === 'unu-macau-2026')!;
 const OFFICIAL = talk.links![0].url;
 
-/** 25 November 2026, 08:30–09:30 in Macau (UTC+8) = 00:30–01:30 UTC. */
-const START = Date.UTC(2026, 10, 25, 0, 30);
-const END = Date.UTC(2026, 10, 25, 1, 30);
+/** Photos in display order: the close-up (the hero), the panel, the full room, then the rest. */
+const PHOTOS: FieldPhoto[] = [
+  photos.unuMacauCloseup,
+  photos.unuMacauPanel,
+  photos.unuMacauRoom,
+  photos.unuMacauPanelTable,
+  photos.unuMacauRoomSide,
+].map((photo) => ({ photo, event: photo.caption }));
 
 const CHAIR = { name: 'Salvatore Moccia' };
 const PANEL = [
@@ -52,38 +61,6 @@ function Initials({ name, size = 'md' }: { name: string; size?: 'md' | 'lg' }) {
     >
       {initials(name)}
     </span>
-  );
-}
-
-function StatusBadge({ now }: { now: number }) {
-  const { t } = useLang();
-  const state = now < START ? 'upcoming' : now <= END ? 'live' : 'past';
-  return state === 'past' ? (
-    <span className="inline-flex items-center rounded-full px-2.5 py-0.5 text-[0.6875rem] font-semibold uppercase leading-4 tracking-[0.14em] text-ink2 ring-1 ring-ink/25">
-      {t.session.status.past}
-    </span>
-  ) : (
-    <span className="badge-glow inline-flex items-center gap-1.5 rounded-full bg-amber px-2.5 py-0.5 text-[0.6875rem] font-semibold uppercase leading-4 tracking-[0.14em] text-[#160b05]">
-      {state === 'live' && <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#160b05]" aria-hidden="true" />}
-      {t.session.status[state]}
-    </span>
-  );
-}
-
-/** The visitor's own time for the session (client only: the server doesn't know the zone). */
-function LocalTime() {
-  const { t, lang } = useLang();
-  const mounted = useMounted();
-  if (!mounted) return null;
-  const loc = lang === 'fr' ? 'fr-FR' : 'en-GB';
-  const day = new Intl.DateTimeFormat(loc, { weekday: 'short', day: 'numeric', month: 'short' }).format(START);
-  const hm = new Intl.DateTimeFormat(loc, { hour: '2-digit', minute: '2-digit' });
-  const zone =
-    new Intl.DateTimeFormat(loc, { timeZoneName: 'short' }).formatToParts(START).find((p) => p.type === 'timeZoneName')?.value ?? '';
-  return (
-    <p className="kin-fade num mt-1 text-sm text-ink3">
-      {t.session.yourTime} {day}, {hm.format(START)}–{hm.format(END)} ({zone})
-    </p>
   );
 }
 
@@ -143,9 +120,10 @@ function Share({ title }: { title: string }) {
 }
 
 export function Component() {
-  const { t, lang } = useLang();
-  const now = useNow(30_000);
+  const { t, lang, pick } = useLang();
   const root = useRef<HTMLDivElement>(null);
+  const [open, setOpen] = useState<number | null>(null);
+  const close = useCallback(() => setOpen(null), []);
   useReveals(root);
   useSpotlight(root);
   const title = talk.title!;
@@ -187,7 +165,6 @@ export function Component() {
           </nav>
 
           <div className="kin-fade mt-8 flex flex-wrap items-center gap-3" style={delay(100)}>
-            <StatusBadge now={now} />
             <span className="eyebrow text-amber">
               {t.session.panel} · {conference}
             </span>
@@ -216,7 +193,6 @@ export function Component() {
                     {date} · {time}
                   </p>
                   <p className="text-sm text-ink3">{t.session.macauTime}</p>
-                  <LocalTime />
                 </dd>
               </div>
             </div>
@@ -234,6 +210,34 @@ export function Component() {
               <Share title={title} />
             </div>
           </dl>
+
+          {/* Hero photo: the only image loaded eagerly; it opens the photo viewer. */}
+          <figure className="mt-12 md:mt-16">
+            <button
+              type="button"
+              onClick={() => setOpen(0)}
+              aria-haspopup="dialog"
+              aria-label={`${t.about.openPhoto}: ${pick(PHOTOS[0].photo.caption)}`}
+              className="group relative block w-full overflow-hidden rounded-3xl ring-1 ring-ink/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber"
+            >
+              <img
+                src={photoSrc(PHOTOS[0].photo, 1200)}
+                srcSet={photoSrcSet(PHOTOS[0].photo)}
+                sizes="(min-width: 1440px) 1300px, 100vw"
+                width={1200}
+                height={800}
+                alt={pick(PHOTOS[0].photo.alt)}
+                decoding="async"
+                {...{ fetchpriority: 'high' }}
+                className="aspect-[3/2] h-auto w-full object-cover object-[72%_30%] transition-transform duration-[1.2s] ease-out group-hover:scale-[1.02] md:aspect-[2/1]"
+              />
+              <Expand
+                size={18}
+                aria-hidden="true"
+                className="absolute right-4 top-4 text-white opacity-0 drop-shadow transition-opacity duration-500 group-hover:opacity-100"
+              />
+            </button>
+          </figure>
         </div>
       </section>
 
@@ -291,6 +295,49 @@ export function Component() {
           </div>
         </div>
       </section>
+
+      {/* ------------------------------------------------------------- photos */}
+      <section aria-labelledby="photos-title" className="page pb-20 md:pb-28">
+        <div className="border-t border-ink/10 pt-12">
+          <h2 id="photos-title" className="eyebrow" data-reveal="up">
+            {t.session.photos}
+          </h2>
+          <ul className="mt-6 grid gap-3 sm:grid-cols-2 md:gap-5" data-reveal="stagger">
+            {PHOTOS.slice(1).map((p, j) => (
+              <li key={p.photo.id}>
+                <figure>
+                  <button
+                    type="button"
+                    onClick={() => setOpen(j + 1)}
+                    aria-haspopup="dialog"
+                    aria-label={`${t.about.openPhoto}: ${pick(p.photo.caption)}`}
+                    className="group relative block w-full overflow-hidden rounded-2xl ring-1 ring-ink/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber md:rounded-3xl"
+                  >
+                    <img
+                      src={photoSrc(p.photo)}
+                      srcSet={photoSrcSet(p.photo)}
+                      sizes="(min-width: 640px) 50vw, 100vw"
+                      width={p.photo.w}
+                      height={p.photo.h}
+                      alt={pick(p.photo.alt)}
+                      loading="lazy"
+                      decoding="async"
+                      className="aspect-[3/2] h-auto w-full object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-[1.04]"
+                    />
+                    <Expand
+                      size={18}
+                      aria-hidden="true"
+                      className="absolute right-3 top-3 text-white opacity-0 drop-shadow transition-opacity duration-500 group-hover:opacity-100"
+                    />
+                  </button>
+                  <figcaption className="mt-2 text-[0.8125rem] leading-snug text-ink3">{pick(p.photo.caption)}</figcaption>
+                </figure>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+      <Lightbox items={PHOTOS} index={open} onIndex={setOpen} onClose={close} label={t.session.photos} />
 
       {/* -------------------------------------------------------------- about */}
       <section aria-labelledby="about-title" className="page pb-28 md:pb-36">

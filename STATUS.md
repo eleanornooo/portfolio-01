@@ -210,3 +210,10 @@ Legend: ✅ done · 🟡 partly done · ⬜ not started
 - `vercel.json`: every HTML page (`/`, the clean-URL routes, any `*.html`) is served with `Cache-Control: no-cache, must-revalidate`; `/assets/*` stays `public, max-age=31536000, immutable`
 - No service worker or PWA plugin, now or in the git history (`/sw.js` is 404 live), so nothing to unregister
 - Safety net (inline script in `index.html`): a failed `/assets/*.js` script or modulepreload, `vite:preloadError`, or a failed dynamic import reloads the page once; a sessionStorage flag prevents loops and `main.tsx` clears it 10 s after the app starts. Tested with a missing main bundle and a missing lazy chunk: one reload each, no loop
+
+## UNU Macau, after the event ✅ (6 Dec 2026, branch `unu-macau-past`)
+- Citations: Google Scholar 108, December 2026 (`content/profile.ts`; feeds Home, Publications, the network dust and the guide). JSON-LD has no citation count; the CV PDF is unchanged
+- Photos: 6 files received, 1 exact duplicate (`BENJ4613` = the close-up) removed. Five kept as `assets-src/events/unu-macau-2026-{closeup,panel,room,panel-table,room-side}.jpg` (2400 px; originals in gitignored `assets-src/originals/`), 640/1200 WebP via `npm run images` (16–223 KB), entries with EN/FR alt in `lib/photos.ts`
+- `/talks/unu-macau-2026` is now a record of the session: past tense ("The panel asked…", "Aziz Mimoudi spoke on the panel…"), no status badge, no visitor-local-time line, title and details unchanged. Close-up as the hero photo (the only eager image, `fetchpriority=high`), then a "Photos" grid (panel, room, panel table, audience; lazy) and a lightbox over all five in that order
+- Share image: `og-unu-macau-2026-v2{,-fr}.jpg` with the close-up (new `photo` option in `og.json` / the OG template); the old `og-unu-macau-2026*.jpg` are deleted. `npm run og -- <key>` renders a single entry
+- Talks tour poster: Macau now has the close-up as its hover photo. The "Upcoming" tags on Talks and the Home highlight went away by themselves (date-based)

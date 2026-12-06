@@ -25,6 +25,7 @@ const ALIASES: [RegExp, string][] = [
 const PHOTOS: Record<string, Photo> = {
   'Ben Guerir': photos.scienceWeekSpeaking,
   Montréal: photos.montreal,
+  Macau: photos.unuMacauCloseup,
 };
 
 const slug = (s: string) =>

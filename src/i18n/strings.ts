@@ -220,14 +220,12 @@ export const strings = {
     session: {
       metaTitle: 'UNU Macau AI Conference 2026 panel — Dr. Aziz Mimoudi',
       metaDescription:
-        'Panel “Emerging Challenges and Practices for Validating Evidence of Learning and Competence in an AI-Mediated World”, UNU Macau AI Conference 2026, 25 November 2026, MGM MACAU. Panelist: Dr. Aziz Mimoudi (ISE – UM6P).',
+        'Dr. Aziz Mimoudi (ISE – UM6P) spoke on the panel “Emerging Challenges and Practices for Validating Evidence of Learning and Competence in an AI-Mediated World”, UNU Macau AI Conference 2026, 25 November 2026, MGM MACAU. Session details and photos.',
       breadcrumb: 'Breadcrumb',
       home: 'Home',
-      status: { upcoming: 'Upcoming', live: 'Happening now', past: 'Past' },
       panel: 'Panel session',
       when: 'Date and time',
       macauTime: 'Macau time (UTC+8)',
-      yourTime: 'Your time:',
       unu: 'United Nations University',
       where: 'Venue',
       share: 'Share',
@@ -241,11 +239,12 @@ export const strings = {
       aboutAziz: 'About Aziz Mimoudi',
       about: 'About the session',
       body: [
-        'Generative AI now takes part in much of the work students hand in: essays, code, problem solutions, projects. Grades, transcripts and certificates still rest on the assumption that this work shows what the learner knows and can do. The panel asks what counts as credible evidence of learning and competence when that assumption no longer holds.',
-        'The panelists bring perspectives from universities, schools and data-protection policy across several regions. The discussion covers assessment designs that still give dependable evidence, ways to observe and document competence over time, and the policies institutions are putting in place to keep qualifications meaningful.',
+        'Generative AI now takes part in much of the work students hand in: essays, code, problem solutions, projects. Grades, transcripts and certificates still rest on the assumption that this work shows what the learner knows and can do. The panel asked what counts as credible evidence of learning and competence when that assumption no longer holds.',
+        'The panelists brought perspectives from universities, schools and data-protection policy across several regions. The session addressed assessment designs that still give dependable evidence, ways to observe and document competence over time, and the policies institutions are putting in place to keep qualifications meaningful.',
       ],
       azizAngle:
-        'Aziz Mimoudi brings his work on teacher education and on competency frameworks for the responsible use of AI in education.',
+        'Aziz Mimoudi spoke on the panel, bringing his work on teacher education and on competency frameworks for the responsible use of AI in education.',
+      photos: 'Photos',
       official: 'View official UNU page',
       allTalks: 'All talks',
     },
@@ -601,14 +600,12 @@ export const strings = {
     session: {
       metaTitle: 'Panel de la UNU Macau AI Conference 2026 — Dr Aziz Mimoudi',
       metaDescription:
-        'Panel « Emerging Challenges and Practices for Validating Evidence of Learning and Competence in an AI-Mediated World », UNU Macau AI Conference 2026, 25 novembre 2026, MGM MACAU. Panéliste : Dr Aziz Mimoudi (ISE – UM6P).',
+        'Le Dr Aziz Mimoudi (ISE – UM6P) a pris la parole lors du panel « Emerging Challenges and Practices for Validating Evidence of Learning and Competence in an AI-Mediated World », UNU Macau AI Conference 2026, 25 novembre 2026, MGM MACAU. Détails de la session et photos.',
       breadcrumb: 'Fil d’Ariane',
       home: 'Accueil',
-      status: { upcoming: 'À venir', live: 'En cours', past: 'Passé' },
       panel: 'Panel',
       when: 'Date et heure',
       macauTime: 'heure de Macao (UTC+8)',
-      yourTime: 'Chez vous :',
       unu: 'Université des Nations unies',
       where: 'Lieu',
       share: 'Partager',
@@ -622,11 +619,12 @@ export const strings = {
       aboutAziz: 'À propos d’Aziz Mimoudi',
       about: 'À propos de la session',
       body: [
-        'L’IA générative intervient désormais dans une grande partie des travaux que remettent les étudiants : dissertations, code, résolutions de problèmes, projets. Or les notes, relevés et diplômes reposent encore sur l’idée que ces travaux montrent ce que l’apprenant sait et sait faire. Le panel se demande ce qui constitue une preuve crédible d’apprentissage et de compétence lorsque cette idée ne tient plus.',
-        'Les panélistes apportent les regards de l’université, de l’école et des politiques de protection des données, dans plusieurs régions du monde. La discussion porte sur les modes d’évaluation qui fournissent encore des preuves fiables, sur les façons d’observer et de documenter la compétence dans la durée, et sur les politiques que les établissements mettent en place pour que les qualifications gardent leur sens.',
+        'L’IA générative intervient désormais dans une grande partie des travaux que remettent les étudiants : dissertations, code, résolutions de problèmes, projets. Or les notes, relevés et diplômes reposent encore sur l’idée que ces travaux montrent ce que l’apprenant sait et sait faire. Le panel s’est demandé ce qui constitue une preuve crédible d’apprentissage et de compétence lorsque cette idée ne tient plus.',
+        'Les panélistes ont apporté les regards de l’université, de l’école et des politiques de protection des données, dans plusieurs régions du monde. La session a porté sur les modes d’évaluation qui fournissent encore des preuves fiables, sur les façons d’observer et de documenter la compétence dans la durée, et sur les politiques que les établissements mettent en place pour que les qualifications gardent leur sens.',
       ],
       azizAngle:
-        'Aziz Mimoudi y apporte ses travaux sur la formation des enseignants et sur les référentiels de compétences pour un usage responsable de l’IA en éducation.',
+        'Aziz Mimoudi a pris la parole lors de ce panel, en s’appuyant sur ses travaux sur la formation des enseignants et sur les référentiels de compétences pour un usage responsable de l’IA en éducation.',
+      photos: 'Photos',
       official: 'Voir la page officielle de l’UNU',
       allTalks: 'Toutes les conférences',
     },
